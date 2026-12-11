@@ -74,6 +74,7 @@ runs:
                   vendor-dir: ${{ inputs.vendor-dir-format }}
         "
         while read tag; do
+          [[ ${tag#refs/tags/} == ${{ inputs.tag-filter }} ]] || continue
           echo "::group::Processing ${tag}"
           git fetch upstream "${tag}" || exit 1
           tag_name=${tag#refs/tags/}
